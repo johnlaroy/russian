@@ -1446,6 +1446,8 @@ const RU=(()=>{
     const lanes=()=>Math.max(2,Math.min(5,Math.floor(W/(G&&G.conj?270:200))));
     const fontPx=()=>W<520?17:21;
     const DEMO=[['говорить|base',.6,.4],['видеть|pret|1sg',.55,.13]];
+    // Safari and the Mac window ignore textAlign 'center' for words with a stress mark, so centered text is measured and drawn from its left edge.
+    const centered=(c,how,t,x,y)=>{c.textAlign='left';c[how](t,x-c.measureText(t).width/2,y)};
     function shipPos(s){
       const px=fontPx(),it=s.it,lines=[[it.main,px,INK]];
       if(it.tag)lines.push([it.tag,Math.round(px*.72),'#4c4a78']);if(s.teach)lines.push([it.show,px,'#b3122a'],['type '+RU.typed(it.word),Math.round(px*.72),'#4c4a78']);
@@ -1472,8 +1474,8 @@ const RU=(()=>{
       // label: a blue and white Gzhel tile
       c.beginPath();c.roundRect(-w/2,-h/2+4,w,h-4,10);c.fillStyle=warn?'#ffe0d6':GLAZE;c.fill();c.lineWidth=2.6;c.strokeStyle=warn?'#d92b12':GZHEL;c.stroke();
       c.beginPath();c.roundRect(-w/2+4,-h/2+8,w-8,h-12,7);c.lineWidth=1.2;c.strokeStyle=warn?'#d92b1288':'#7fa4ea';c.stroke();
-      c.textAlign='center';c.textBaseline='middle';let ly=-h/2+13;
-      lines.forEach(([t,z,f])=>{c.font=`700 ${z}px Manrope,system-ui,sans-serif`;c.fillStyle=f;c.fillText(t,0,ly+z/2);ly+=z+4});
+      c.textBaseline='middle';let ly=-h/2+13;
+      lines.forEach(([t,z,f])=>{c.font=`700 ${z}px Manrope,system-ui,sans-serif`;c.fillStyle=f;centered(c,'fillText',t,0,ly+z/2);ly+=z+4});
       c.restore();
     }
     const gunScale=()=>W<520||H<360?.85:1.4;
@@ -1521,7 +1523,7 @@ const RU=(()=>{
           f.bits.forEach(b=>{const x=f.x+b.x*k,y=f.y+b.y*k+60*k*k;if(b.flake)flake(c,x,y,b.r*1.5,'#fff',1.6);else leaf(c,x,y,b.r*2.4,b.a+k*5,b.c)})}
         if(f.kind==='word'){c.globalAlpha=Math.min(1,2.4*(1-k));const st=f.it.root,en=f.it.show.slice(f.it.root.length),px=W<520?30:42;c.font=`700 ${px}px Fraunces,Georgia,serif`;c.textBaseline='middle';c.textAlign='left';c.lineJoin='round';c.lineWidth=7;c.strokeStyle='#1b1840d9';
           const a=c.measureText(st).width,b=c.measureText(en).width,x0=Math.max(8,Math.min(W-a-b-14,f.x-(a+b)/2)),y=f.y-(calm.matches?0:34*k);c.strokeText(st,x0,y);c.strokeText(en,x0+a,y);c.fillStyle='#ffd257';c.fillText(st,x0,y);c.fillStyle='#fff';c.fillText(en,x0+a,y);
-          if(f.it.sound){c.font=`700 ${Math.round(px*.48)}px Manrope,system-ui,sans-serif`;c.textAlign='center';c.lineWidth=5;c.strokeText(f.it.sound,x0+(a+b)/2,y+px*.86);c.fillStyle='#ffe9a8';c.fillText(f.it.sound,x0+(a+b)/2,y+px*.86)}}
+          if(f.it.sound){c.font=`700 ${Math.round(px*.48)}px Manrope,system-ui,sans-serif`;c.lineWidth=5;centered(c,'strokeText',f.it.sound,x0+(a+b)/2,y+px*.86);c.fillStyle='#ffe9a8';centered(c,'fillText',f.it.sound,x0+(a+b)/2,y+px*.86)}}
         if(f.kind==='flash'){c.globalAlpha=.45*(1-k);c.fillStyle='#e23b3b';c.fillRect(0,0,W,H)}
         c.restore()});
       if(!front||W<=1000)drawGun(t); // the menu's cards would cover her
