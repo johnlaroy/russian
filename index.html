@@ -267,26 +267,40 @@
 
     /* ---------- The website's own additions: phones ---------- */
     #pSet{border-radius:24px}
+    .page.active{grid-auto-rows:max-content} /* in a fixed-height page, cards that scroll sideways would otherwise be squashed */
     .nav .study{overscroll-behavior-x:contain}
     /* Phones and very short windows also fit the screen: only a long page or menu scrolls, inside its own area. */
     @media (max-width:620px),(max-height:499px){
       html{overflow:hidden}body{position:fixed;top:var(--vvt,0px);left:0;width:100%;min-height:0;height:var(--vvh,100dvh);overflow:hidden}
       .shell{max-width:none;height:100%;padding:0;display:flex;flex-direction:column}.appbar{position:static;flex:none;margin:0;padding-left:12px;padding-right:12px}
       main{flex:1;min-height:0}.page.active{height:100%;overflow-y:auto;overscroll-behavior:contain;align-content:start;padding:14px 12px 24px}
-      .page.active{grid-auto-rows:max-content} /* or the page squashes its cards to fit instead of scrolling */
       #page6.active{overflow:hidden;display:block;padding:8px}.gm{height:100%;display:flex;flex-direction:column}.gm .gm-stage,.gm.home .gm-stage{flex:1;height:auto;min-height:0}.gm.home .gm-over{position:absolute;min-height:0}.gm-console{flex:none}
       .gm-over{overscroll-behavior:contain}body.gm-playing .appbar{display:none}
+      .gm-verb .st,.gm-verb .pr{display:none}.gm-verb.full{box-shadow:none} /* the totals per star are at the top of Choose verbs */
       .gm-case{display:none}.gm-over.front{padding:14px 12px}.gm-home{gap:12px;align-content:space-between}.gm-logo{gap:6px}.gm-logo h2{font-size:2.6rem}.gm-logo p{margin-top:0;font-size:16px}.gm-play{min-height:58px;padding:4px 22px 4px 12px}
       .gm-tiles{gap:8px}.gm-tiles button{padding:9px 10px}.gm-tiles b{font-size:17px}.gm-tiles .vs,.gm-tiles .best{display:none}.gm-tiles .st{min-height:32px;margin-top:auto}.gm-tiles .cta{margin-top:auto;padding:5px 12px}
     }
     @media (max-width:360px){.gm-hud{flex-wrap:nowrap;gap:2px 8px;font-size:13px}#gmShields i{width:16px;height:16px;margin-left:2px}#gmStreak{display:none}}
-    /* The phone's keyboard is open: keep the sky, the letters and the answer box on screen, and drop the rest. */
-    .gm.tight .gm-console{padding:6px 10px 8px}.gm.tight .gm-pace{display:none}.gm.tight .gm-top{gap:4px;margin-bottom:6px}.gm.tight .gm-say{font-size:14px;line-height:1.35;min-height:1.35em}.gm.tight .gm-entry input,.gm.tight .gm-entry .red{height:46px;min-height:46px}.gm.tight .gm-keys button{min-height:40px}
-    .gm.tight .gm-tips{gap:0 12px;margin-bottom:5px;padding:4px 10px;font-size:13px;line-height:1.35}.gm.tight .gm-tips small{display:none}
-    .gm.tight .gm-over{padding:8px 10px}.gm.tight .gm-card{gap:4px}.gm.tight .gm-card>p:first-child{display:none}.gm.tight .gm-tr.big{font-size:1.8rem}
+    /* While playing on a phone the game runs edge to edge, and the strip behind the browser's own keyboard buttons matches it. */
+    @media (max-width:620px),(max-height:499px){html:has(body.gm-playing),body.gm-playing{background:#1b1840}body.gm-playing #page6.active{padding:0}body.gm-playing .gm{border-radius:0;box-shadow:none}}
+    /* The phone's keyboard is open: the sky gets every pixel the letters and the answer box don't need. Messages sit on the sky's bottom edge. */
+    .gm.tight .gm-console{position:relative;padding:6px 8px;border-top:none}.gm.tight .gm-pace{display:none}.gm.tight .gm-top{margin-bottom:6px}.gm.tight .gm-keys{gap:5px}.gm.tight .gm-keys button{min-height:36px}
+    .gm.tight .gm-say{position:absolute;z-index:3;left:0;right:0;bottom:100%;margin:0;padding:3px 10px;min-height:26px;font-size:14px;line-height:20px;background:#1b1840f0;border-top:2px solid #f5bd3d}
+    .gm.tight .gm-entry{gap:6px}.gm.tight .gm-entry input,.gm.tight .gm-entry .red{height:42px;min-height:42px}.gm.tight .gm-entry input{padding:0 14px;font-size:20px}.gm.tight .gm-entry input:focus{outline-width:2px;outline-offset:0}.gm.tight .gm-entry .red{padding:0 20px}
+    .gm.tight .gm-hud{flex-wrap:nowrap;gap:0 14px;padding:3px 8px 10px}.gm.tight .gm-hud button{position:relative;min-height:32px;padding:0 12px;font-size:13px}.gm.tight .gm-hud button::after{content:'';position:absolute;inset:-6px -8px}.gm.tight #gmShields{font-size:0}.gm.tight #gmStreak{white-space:nowrap}
+    .gm.tight .gm-tips{gap:0 10px;margin-bottom:5px;padding:2px 8px;font-size:12.5px;line-height:1.35}.gm.tight .gm-tips small{display:none}
+    .gm.tight .gm-over{padding:8px 10px 34px}.gm.tight .gm-card{gap:4px}.gm.tight .gm-card>p:first-child{display:none}.gm.tight .gm-tr.big{font-size:1.8rem}
+    /* The game's own Russian keyboard: all 33 letters, laid out as on a Russian phone, each with its sound. Fire is where Return is. */
+    .gm-kb{display:none}.gm.kb .gm-kb{display:grid;gap:0;margin:0 -5px -2px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+    .gm.kb .gm-keys,.gm.kb #gmFire,.gm.kb .gm-pace{display:none}.gm.tight.kb .gm-top{margin:0}.gm.tight.kb .gm-entry{margin-bottom:3px}.gm.tight.kb .gm-entry input{height:40px;min-height:40px;text-align:center;pointer-events:none;border-color:var(--gk-coral);color:transparent}
+    .gm-line{display:none}.gm.kb .gm-entry{position:relative}.gm.kb .gm-line{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#1b1840;font-size:21px;font-weight:700;white-space:pre;touch-action:none;user-select:none;-webkit-user-select:none}.gm-line span{padding:8px 0}.gm-line i{width:2px;height:24px;margin:0 -1px;background:#c4162c}@media (prefers-reduced-motion:no-preference){.gm-line i{animation:gmCaret 1s steps(2,jump-none) infinite}@keyframes gmCaret{to{opacity:0}}}
+    .gm-kb>div{display:flex;justify-content:center}.gm-kb button{--u:9.09%;position:relative;flex:0 0 var(--u);height:50px;padding:3px 1.5px;color:#fff;touch-action:none;-webkit-tap-highlight-color:transparent}.gm-kb span{display:grid;place-content:center;justify-items:center;gap:2px;height:100%;border-radius:7px;background:#352f6b;font-size:20px;font-weight:600;line-height:1;pointer-events:none}.gm-kb small{font-size:11px;font-weight:500;color:#cfcaf2}
+    .gm-kb .go{--u:32%}.gm-kb .go span{background:var(--gk-red);font-size:18px;font-weight:700}.gm-kb .del{--u:18.18%}.gm-kb .del span,.gm-kb .space span{background:#4c4594}.gm-kb .space{--u:45.2%}.gm-kb .space span{font-size:14px}.gm-kb .extra{--u:11.4%}
+    .gm-kb .down span{filter:brightness(1.35)}.gm-kb .down:not(.del):not(.go):not(.space)::after{content:attr(data-k);position:absolute;z-index:4;left:-6px;right:-6px;bottom:calc(100% - 4px);height:50px;display:grid;place-items:center;border-radius:10px;background:#fff;color:#1b1840;font-size:30px;font-weight:700;box-shadow:0 4px 12px #0008;pointer-events:none}
+    .gm-kb>div:first-child .down::after{display:none!important} /* it would cover the word being typed */
+    @media (max-height:640px){.gm-kb button{height:44px}}@media (max-height:499px){.gm-kb button{height:33px;padding:2px 1.5px}.gm-kb span{font-size:17px;grid-auto-flow:column;align-items:baseline;gap:4px}.gm-kb .down::after{height:38px}.gm.tight.kb .gm-entry input{height:32px;min-height:32px;font-size:18px}.gm.tight.kb .gm-console{padding:4px 8px}}
+    @media (max-width:360px){.nav .game b,.nav .tips b{font-size:13px}.nav .game small,.nav .tips small{font-size:11px}.nav .game svg,.nav .tips-tile{width:26px;height:26px}}
     @media (max-width:430px){.appbar .actions{gap:6px}.logo{gap:8px}.logo .title h1{font-size:1.25rem}.appbar .help-btn{padding-left:12px;padding-right:12px}}
-    /* The smallest phones */
-    @media (max-width:360px){.appbar .actions{gap:6px}.appbar .help-btn{padding-left:10px;padding-right:10px}.logo .title h1{font-size:1.2rem}.logo .app-icon{width:30px;height:30px}.gm-tiles .cta{padding:4px 8px;font-size:14px;white-space:nowrap}.nav .game small,.nav .tips small{display:none}.nav .game b,.nav .tips b{font-size:13px}}
     @media (max-width:620px) and (max-height:600px){.gm-over.front{padding:10px}.gm-home{gap:8px}.gm-logo p{display:none}.gm-logo h2{font-size:2.2rem}.gm-play{min-height:50px}.gm-tiles button{padding:7px 9px}.gm-tiles b{font-size:15.5px}.gm-tiles .st{min-height:26px}.gm-tiles .st svg{width:20px;height:20px}}
   
     /* ---------- The website's own addition: feedback ---------- */
@@ -1161,6 +1175,7 @@ const RU=(()=>{
       const all=[...new Set(says)].flatMap(w=>[w,...pro.map(p=>p+' '+w)]);
       const both=!or?word:RU.bare(or)===RU.bare(word)+'а'&&or===word+'а'?word+'(а)':word+' / '+or; // чита́л(а), but пил / пила́
       const it=ITEMS[key]={ru,tense,person,word,root,main,tag,why,other,show:both,accept:all.map(norm),sound:RU.sound(word),heard:all.map(a=>[RU.heard(a,true),RU.heard(a,false)])};
+      it.marked=all; // the same answers with their stress marks
       it.accept.forEach(a=>{known[fold(a)]??=it;(exact[a]??=[]).push(it)});
     }
     verbs.forEach(v=>{
@@ -1198,8 +1213,63 @@ const RU=(()=>{
       const typed=norm(tidy(t)),a=it.accept.find(x=>fold(x)===fold(typed)),count=(s,ch)=>s.split(ch).length,only=(a,b)=>[...new Set(a)].filter(ch=>count(a,ch)>count(b,ch)&&ch!==' '),need=only(a,typed),extra=only(typed,a);
       const other=exact[typed]?.find(o=>o.word!==it.word),lead=other?`Close: <b>${other.word}</b> means “${meaning(other)}”.`:'So close.';
       const show=l=>l.map(ch=>`<b>${ch}</b>`).join(', ');
-      return need.length?`${lead} It needs ${need.map(ch=>`<b>${ch}</b>${howTo[ch]?` (type ${howTo[ch]})`:''}`).join(', ')}${extra.length?`, not ${show(extra)}`:''}.`:`${lead} Take out ${show(extra)}.`;
+      return need.length?`${lead} It needs ${need.map(ch=>`<b>${ch}</b>${!kb&&howTo[ch]?` (type ${howTo[ch]})`:''}`).join(', ')}${extra.length?`, not ${show(extra)}`:''}.`:`${lead} Take out ${show(extra)}.`;
     }
+    // ---------- Close answers: which letter to fix ----------
+    const esc=t=>t.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
+    // Letters that count as the same slip as in markHint(), and what a letter may be typed as at no cost.
+    const FREE={ё:['е'],е:['ё'],ц:['тс']},SLIGHT={и:['ы','й'],ы:['и','й'],й:['и','ы'],э:['е'],е:['э'],щ:['ш'],ш:['щ'],ь:['','ъ'],ъ:['','ь']};
+    const VOWELS='аеёиоуыэюя',PLAIN={б:'п',в:'ф',г:'к',д:'т',ж:'ш',з:'с'},QUIET='пфктшсхцчщ'; // PLAIN: how a voiced letter sounds at the end of a word or before a QUIET one
+    const REDUCED={о:'а',е:'и',я:'и'};                                                        // how a vowel sounds without the stress
+    function lineUp(a,t){ // the cheapest way from the answer a to the typed t, as a list of slips
+      const best=Array.from({length:a.length+1},()=>Array(t.length+1).fill(null));best[0][0]={cost:0,slips:[]};
+      for(let i=0;i<=a.length;i++)for(let j=0;j<=t.length;j++){
+        const b=best[i][j];if(!b)continue;
+        const go=(di,x,cost,slip)=>{const n=best[i+di][j+x.length],c=b.cost+cost;if(!n||c<n.cost)best[i+di][j+x.length]={cost:c,slips:slip?[...b.slips,{i,x,...slip}]:b.slips}};
+        const ch=a[i],rest=t.slice(j);
+        if(ch){
+          for(const x of [ch,...(FREE[ch]||[])])if(rest.startsWith(x))go(1,x,0);
+          for(const x of [...(SLIGHT[ch]||[]),...(ch===a[i-1]?['']:[])])if(rest.startsWith(x))go(1,x,.1,{kind:'mark'});
+          if(ch==='т'&&a[i+1]==='с'&&rest[0]==='ц')go(2,'ц',0);
+          const sya=a.slice(i).match(/^ть?ся(?= |$)/)?.[0];if(sya&&rest.startsWith('ца'))go(sya.length,'ца',1,{kind:'sya',sya});
+          if('ея'.includes(ch)&&rest.startsWith('йи'))go(1,'йи',1,{kind:'use'});
+          if(rest)go(1,rest[0],1,{kind:'use'});
+          if(rest.length>1&&a[i+1]&&a[i+1]!==ch&&rest[0]===a[i+1]&&rest[1]===ch)go(2,rest.slice(0,2),1,{kind:'swap'});
+          go(1,'',1,{kind:'add'});
+        }
+        if(rest)go(0,rest[0],1,{kind:'drop'});
+      }
+      return best[a.length][t.length];
+    }
+    // No slip in a very short word, one in a short word, two in most, three in a long one.
+    function nearMiss(it,typed){
+      const t=tidy(typed).toLowerCase();let hit=null;
+      for(const m of it.marked){const a=RU.bare(m).toLowerCase(),q=lineUp(a,t),n=q.slips.filter(s=>s.kind!=='mark').length;if(n<=(a.length<4?0:a.length<6?1:a.length<10?2:3)&&(!hit||q.cost<hit.cost))hit={...q,a,m,n}}
+      return hit;
+    }
+    const named=ch=>`<b>${ch}</b>${!kb&&howTo[ch]?` (type ${howTo[ch]})`:''}`;
+    function stressed(m,i){ // is letter i, counted without the stress marks, the stressed one? A word with one vowel has no mark
+      for(const w of m.split(' ')){const n=RU.bare(w).length;if(i>n){i-=n+1;continue}
+        if(!/[\u0301ё]/.test(w))return true;const k=[...w].findIndex((c,k)=>c!=='\u0301'&&RU.bare(w.slice(0,k+1)).length===i+1);return w[k+1]==='\u0301'||w[k]==='ё'}
+      return true;
+    }
+    function nearTip({a,m,slips}){
+      const from=a.lastIndexOf(' ')+1,why=new Set();
+      const tip=({i,x:raw,kind,sya})=>{
+        const x=esc(raw),ch=a[i],before=a.slice(i>=from?from:0,i),after=before?` after “${before}”`:from&&i>=from?' at the start of the last word':' at the start',the=c=>c===' '?'the space':`the <b>${c}</b>`;
+        if(kind==='sya')return `Use <b>${sya}</b>, not ${x}, at the end. It only sounds like “tsa”.`;
+        if(kind==='add')return `Add ${ch===' '?'a space':named(ch)}${after}.`;
+        if(kind==='drop')return `Drop ${the(x)}${after}.`;
+        if(kind==='swap')return `Use <b>${a.slice(i,i+2)}</b>, not ${x},${after}.`;
+        const next=a[i+1]||' ';
+        if((REDUCED[ch]===x||x==='йи')&&!stressed(m,i))why.add(`Unstressed <b>${ch}</b> sounds like ${x}.`);
+        else if(PLAIN[ch]===x&&(next===' '||next==='ь'||QUIET.includes(next)))why.add(`Here <b>${ch}</b> only sounds like ${x}.`);
+        return `Use ${named(ch)}, not ${x},${after}.`;
+      };
+      const marks=[...new Set(slips.filter(s=>s.kind==='mark').map(s=>a[s.i]))],lines=slips.filter(s=>s.kind!=='mark').map(tip);
+      return [...lines,...why].join(' ')+(marks.length?`${lines.length?' It also needs':'It needs'} ${marks.map(named).join(', ')}.`:'');
+    }
+    const soundHint=(it,t)=>{const m=nearMiss(it,t),tip=m&&nearTip(m);return tip?`That’s how it sounds. ${tip}`:'That’s how it sounds. Now spell it the Russian way. (To count sound spellings, turn on Phonetic before a level.)'};
     const calm=matchMedia('(prefers-reduced-motion:reduce)');
 
     const CONJ=['pres','pret','impf','fut'],WHO=Object.keys(PERSONS6),STARS_=['bronze','silver','gold'],AWARDS=[...STARS_,'legendary'];
@@ -1257,7 +1327,8 @@ const RU=(()=>{
     const cv=$('gmCanvas'),cx=cv.getContext('2d'),input=$('gmInput'),over=$('gmOver');
     let screen=()=>menu(); // the menu screen now showing, drawn again when progress arrives from another copy
     function redraw(){badge();if(mode!=='menu')return;const y=over.scrollTop;screen();over.scrollTop=y}
-    let W=0,H=0,back=null,mode='menu',G=null,fx=[],last=0,raf=0;
+    let kb=false; // the website sets this on phones, while its own Russian keyboard is on screen
+    let tight=false,W=0,H=0,back=null,mode='menu',G=null,fx=[],last=0,raf=0;
 
     // ---------- Sound ----------
     let ac=null;
@@ -1274,7 +1345,8 @@ const RU=(()=>{
     const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(11);
     const R=Array.from({length:600},()=>rnd());
     const GOLD='#f5bd3d',INK='#1b1840',GZHEL='#2a4fb0',RED='#c4162c',BERRY='#e23b3b',GLAZE='#fffaf2',LEAF='#4f9a5b',SNOW='#f4f7ff';
-    const bandH=()=>Math.max(38,Math.min(64,H*.105));
+    const slim=()=>!front&&(W<520||tight); // a phone, or any window with a phone keyboard open
+    const bandH=()=>tight?31:Math.max(38,Math.min(64,H*.105));
     let front=false;const lift=()=>front&&W>1000?H*.2:0;
     const groundY=()=>H-bandH()-10;            // where ships land
     const sc=()=>Math.max(.42,Math.min(front?.98:1.25,H/600)); // size of the city
@@ -1444,23 +1516,23 @@ const RU=(()=>{
       for(let i=0;i<90;i++){const z=.4+R[i]*.9,v=T*(.018+.02*z),y=(R[i+90]*H+v)%(H-bandH()+4),x=((R[i+180]*W+Math.sin(T/1500+i)*16*z-T*.006*z)%W+W)%W;c.globalAlpha=.45+.45*z/1.3;if(i%15===0)flake(c,x,y,4.5*z,'#fff',1);else dot(c,x,y,1.5*z,'#fff')}c.globalAlpha=1;
     }
     const lanes=()=>Math.max(2,Math.min(5,Math.floor(W/(G&&G.conj?270:200))));
-    const fontPx=()=>W<520?17:21;
+    const fontPx=()=>slim()?19:W<520?17:21,shipScale=()=>slim()?.8:1; // the words end up about 15px high
     const DEMO=[['говорить|base',.6,.4],['видеть|pret|1sg',.55,.13]];
     // Safari and the Mac window ignore textAlign 'center' for words with a stress mark, so centered text is measured and drawn from its left edge.
     const centered=(c,how,t,x,y)=>{c.textAlign='left';c[how](t,x-c.measureText(t).width/2,y)};
     function shipPos(s){
       const px=fontPx(),it=s.it,lines=[[it.main,px,INK]];
-      if(it.tag)lines.push([it.tag,Math.round(px*.72),'#4c4a78']);if(s.teach)lines.push([it.show,px,'#b3122a'],['type '+RU.typed(it.word),Math.round(px*.72),'#4c4a78']);
-      const w=34+Math.max(...lines.map(([t,z])=>{cx.font=`700 ${z}px Manrope,system-ui,sans-serif`;return cx.measureText(t).width})),h=20+lines.reduce((a,l)=>a+l[1]+4,-4);
-      if(s.at)return {x:s.at[0]*W,y:s.at[1]*H,w,h,lines};
-      const x=Math.max(w/2+6,Math.min(W-w/2-6,(s.lane+.5)/lanes()*W)),top=H>450?h/2+92:Math.max(72,h/2+42),y=top+s.p*(groundY()-top-10);
-      return {x,y,w,h,lines};
+      if(it.tag)lines.push([it.tag,Math.round(px*.72),'#4c4a78']);if(s.teach)lines.push([it.show,px,'#b3122a'],...(kb?[]:[['type '+RU.typed(it.word),Math.round(px*.72),'#4c4a78']]));
+      const k=shipScale(),w=(slim()?24:34)+Math.max(...lines.map(([t,z])=>{cx.font=`700 ${z}px Manrope,system-ui,sans-serif`;return cx.measureText(t).width})),h=20+lines.reduce((a,l)=>a+l[1]+4,-4);
+      if(s.at)return {x:s.at[0]*W,y:s.at[1]*H,w,h,k,lines};
+      const x=Math.max(w*k/2+6,Math.min(W-w*k/2-6,(s.lane+.5)/lanes()*W)),top=tight?36+(h/2+22)*k:H>450?h/2+92:Math.max(72,h/2+42),y=top+s.p*(groundY()-top-10);
+      return {x,y,w,h,k,lines};
     }
     const SAUCER=[['#241118',BERRY,GOLD],['#fffaf2',GZHEL,'#7fa4ea'],['#8f1428',GOLD,'#ffe9c4'],['#1f5a45',GOLD,'#f3efe0'],['#fffaf2',RED,GOLD]];
     const ONION=[['swirl','#f8f4ea','#2f64bf'],['zig','#f3bd3f','#c4162c'],['stud','#2f8a56','#f0c14a'],['swirl','#d9483f','#f7efe2'],['rib','#f3bd3f','#c98a1e']];
     function drawShip(s,t){
-      const {x,y,w,h,lines}=shipPos(s),warn=s.p>.68,bob=calm.matches?0:Math.sin(t/300+s.lane)*2,c=cx,q=Math.max(40,Math.min(w*.47,66)),d=-h/2-4,n=(s.lane||0)%5,[base,one,two]=SAUCER[n];
-      c.save();c.translate(x,y+bob);
+      const {x,y,w,h,k,lines}=shipPos(s),warn=s.p>.68,bob=calm.matches?0:Math.sin(t/300+s.lane)*2,c=cx,q=Math.max(40,Math.min(w*.47,66)),d=-h/2-4,n=(s.lane||0)%5,[base,one,two]=SAUCER[n];
+      c.save();c.translate(x,y+bob);c.scale(k,k);
       // cockpit: a frosty bubble under a small onion dome, and a pilot in a fur hat
       c.beginPath();c.ellipse(0,d-3,20,24,0,Math.PI,0);c.closePath();c.fillStyle='#dff0ffdd';c.fill();c.strokeStyle='#ffffff';c.lineWidth=1.6;c.stroke();
       c.fillStyle='#6b3fa0';c.beginPath();c.ellipse(0,d-7,9.500,10,0,0,7);c.fill();dot(c,-3.8,d-10,3,'#fff');dot(c,3.8,d-10,3,'#fff');dot(c,-3.4,d-9.500,1.5,INK);dot(c,3.4,d-9.500,1.5,INK);
@@ -1478,7 +1550,7 @@ const RU=(()=>{
       lines.forEach(([t,z,f])=>{c.font=`700 ${z}px Manrope,system-ui,sans-serif`;c.fillStyle=f;centered(c,'fillText',t,0,ly+z/2);ly+=z+4});
       c.restore();
     }
-    const gunScale=()=>W<520||H<360?.85:1.4;
+    const gunScale=()=>slim()?.58:W<520||H<360?.85:1.4;
     const muzzle=()=>{const a=G?G.aim||0:0,l=74*gunScale();return [W/2+Math.sin(a)*l,groundY()-4-Math.cos(a)*l]};
     const aimAt=(x,y)=>Math.max(-1.05,Math.min(1.05,Math.atan2(x-W/2,groundY()-4-y)));
     // The matryoshka. Her top half turns to the target; when she fires it springs open and a smaller doll flies out.
@@ -1586,7 +1658,7 @@ const RU=(()=>{
       G={n,L,need,pool,won:[],hadT:new Set(),total:Object.values(need).reduce((a,b)=>a+b,0),ships:[],score:0,streak:0,top:0,shields:SHIELDS,hits:0,shots:0,spawned:0,wait:0,seen:{},missed:new Set(),items:new Map(),forms,ts,bag:[],retry:{},conj:n>0,aim:0,held:null};
       showAnswers();pace(n);showTips();
       fx=[];over.hidden=true;$('gmHud').hidden=false;input.disabled=false;input.value='';
-      say(save.show==='always'?'Every ship shows its answer. Type it, then press Enter.':G.teach.size||G.newT.size?`New ${G.teach.size?'verbs':'tenses'} show their answer the first time.`:G.conj?'Type the whole word with its ending, then press Enter.':'Type it the way it sounds, then press Enter: znat’ turns into знать.');
+      say(save.show==='always'?'Every ship shows its answer. Type it, then press Enter.':G.teach.size||G.newT.size?`New ${G.teach.size?'verbs':'tenses'} show their answer the first time.`:G.conj?'Type the whole word with its ending, then press Enter.':kb?'Type it in Russian, then press Fire.':'Type it the way it sounds, then press Enter: znat’ turns into знать.');
       setMode('play');hud();fit();input.focus({preventScroll:true});
       const r=$('gm').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)$('gm').scrollIntoView({block:'start'});
     }
@@ -1676,30 +1748,34 @@ const RU=(()=>{
       say(`${exactly(it,typed)?'':'Spelled '}${say2(it)} = ${meaning(it)}. +${pts}${fresh.length?`. <b>${cap(fresh.map(prize).join(' and '))} for ${V[s.ru].word}!</b>`:''}`,'good');
       fresh.length?sfx.star():sfx.hit();hud();keep();if(!G.L.endless&&left()<=0)finish(true);
     }
-    function near(a,b){ // one slip: a wrong, missing, extra or swapped letter
-      if(a===b||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;
-      return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
-    }
-    const soundOnly='That’s how it sounds. Now spell it the Russian way. (To count sound spellings, turn on Phonetic before a level.)';
     function fire(){
-      const typed=input.value.trim();if(!fold(tidy(typed))||(mode!=='play'&&mode!=='miss'))return;
+      after='';const typed=input.value.trim();if(!fold(tidy(typed))||(mode!=='play'&&mode!=='miss'))return;
       input.value='';input.focus({preventScroll:true});
       const again=(msg)=>{input.value=typed;say(msg,'bad');sfx.bad()}; // leave the word there to be fixed, at no cost
       if(mode==='miss'){
         const it=G.held.it;
-        if(!right(it,typed))return loosely(it,typed)?again(markHint(it,typed)):bySound(it,typed)?again(soundOnly):say(`Not quite. Type ${save.phonetic?say2(it):`<b>${it.word}</b> (${RU.typed(it.word)})`}.`,'bad');
+        if(!right(it,typed)){const m=nearMiss(it,typed),how=`Type ${save.phonetic?say2(it):`<b>${it.word}</b>${kb?'':` (${RU.typed(it.word)})`}`}.`;return loosely(it,typed)?again(markHint(it,typed)):bySound(it,typed)?again(soundHint(it,typed)):m?again(`Close! ${nearTip(m)}`):(say(`Not quite. ${how}`,'bad'),after=how)}
         over.hidden=true;G.held=null;G.ships.forEach(s=>s.p=Math.max(0,s.p-.2));say('That’s it. It will come back soon.','good');return setMode('play');
       }
       const s=G.ships.find(o=>exactly(o.it,typed))||G.ships.find(o=>right(o.it,typed));if(s)return hit(s,typed);
       const him=G.ships.find(o=>o.it.other&&norm(o.it.other)===norm(tidy(typed)).replace(/^(он|она) /,''));if(him)return again(`<b>${him.it.other}</b> is for a ${him.it.main.startsWith('she')?'man':'woman'}. This ship says “${him.it.main}”, so the ending changes.`);
       const plain=G.ships.find(o=>loosely(o.it,typed));if(plain)return again(markHint(plain.it,typed));
-      if(G.ships.some(o=>bySound(o.it,typed)))return again(soundOnly);
-      const it=exact[norm(tidy(typed))]?.[0]||known[fold(tidy(typed))]||Object.values(ITEMS).find(i=>bySound(i,typed));
-      if(!it){const c=G.ships.find(o=>o.it.word.length>4&&(near(fold(tidy(typed)),fold(o.it.word))));if(c)return again(`So close. Check the spelling for “${c.it.main}”.`)}
+      const heardAs=G.ships.find(o=>bySound(o.it,typed));if(heardAs)return again(soundHint(heardAs.it,typed));
+      const sure=exact[norm(tidy(typed))]?.[0],it=sure||known[fold(tidy(typed))]||Object.values(ITEMS).find(i=>bySound(i,typed));
+      if(!sure){ // not a form of any verb here, so it is probably a slip in one that is falling
+        const c=G.ships.map(o=>({o,m:nearMiss(o.it,typed)})).filter(x=>x.m).sort((x,y)=>x.m.cost-y.m.cost)[0];
+        if(c&&(!it||c.m.cost<2))return again(`Close! ${nearTip(c.m)||`Check the spelling for “${c.o.it.main}”.`}`);
+      }
       G.shots++;G.streak=0;sfx.bad();hud();
       if(!it)return say(G.conj?'That isn’t one of these verb forms. Try again.':'That isn’t one of these verbs. Try again.','bad');
       const same=G.ships.find(o=>o.ru===it.ru);
       say(`<b>${it.show}</b> means “${meaning(it)}”. `+(same?`Right verb, but the ship says “${meaning(same.it)}”.`:'That one isn’t up there right now.'),'bad');
+    }
+    // After a miss, the old message must not look like a verdict on what is being typed now.
+    let after='';
+    function edited(){
+      if(mode!=='miss')return;const ok=right(G.held.it,input.value);
+      if(ok)say('That’s right. Press Fire.','good');else if(after){say(after);after=''}
     }
     function land(s){
       const it=s.it;
@@ -1709,7 +1785,7 @@ const RU=(()=>{
       fx.push({kind:'flash',t0:performance.now(),life:350});sfx.miss();hud();input.value='';
       if(G.shields<=0)return finish(false);
       G.held=s;setMode('miss');
-      over.innerHTML=`<div class="gm-card"><p>That one got through. Type it to keep going, there’s no rush.${G.shields===1?' Too fast? Move the speed slider below.':''}</p><h3>${meaning(it)}</h3><div><span class="gm-tr big">${split(it)}</span><p>sounds like <b>${it.sound}</b>, type <b>${RU.typed(it.word)}</b></p></div>${it.tense==='base'?`<p>${it.why[0]}</p>`:`<ul class="gm-why">${it.why.slice(0,4).map(w=>`<li>${w}</li>`).join('')}</ul>`}</div>`;
+      over.innerHTML=`<div class="gm-card"><p>That one got through. Type it to keep going, there’s no rush.${G.shields===1?' Too fast? Move the speed slider below.':''}</p><h3>${meaning(it)}</h3><div><span class="gm-tr big">${split(it)}</span><p>sounds like <b>${it.sound}</b>${kb?'':`, type <b>${RU.typed(it.word)}</b>`}</p></div>${it.tense==='base'?`<p>${it.why[0]}</p>`:`<ul class="gm-why">${it.why.slice(0,4).map(w=>`<li>${w}</li>`).join('')}</ul>`}</div>`;
       over.hidden=false;over.scrollTop=0;say(`${G.shields} ${G.shields===1?'shield':'shields'} left.`,'bad');
     }
     // Focus the main button late, so an Enter meant for the last ship can't press it.
@@ -1778,7 +1854,7 @@ const RU=(()=>{
           <h3>Spelling</h3><div class="gm-chips">${chip('x','exact','Exact letters',save.exact?'жит for жить doesn’t count':'жит for жить is fine too',save.exact)}${chip('x','phonetic','Phonetic',save.phonetic?'gavarit’ for говорить counts too':'gavarit’ for говорить doesn’t count',save.phonetic)}</div>`;;
         $('gmMain').disabled=$('gmEndless').disabled=none;if(none){$('gmTable').innerHTML='';return}
         const it=item(ex,'base');
-        $('gmTable').innerHTML=`<h3>Your verbs</h3><div class="gm-mine">${all.map(ru=>`<button data-ex="${ru}" aria-pressed="${ru===ex}"><b>${name(ru)}</b> <small>${V[ru].en}</small></button>`).join('')}</div>`+(n?`<h3>How ${name(ex)} changes</h3><div class="gm-scroll"><table><thead><tr><th></th>${o.t.map(t=>`<th>${TENSES[t][0]}</th>`).join('')}</tr></thead><tbody>${o.p.map(p=>`<tr><th>${PERSONS6[p][1]}</th>${o.t.map(t=>`<td class="gm-tr">${split(item(ex,t+'|'+p))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<p>You’ll see “to ${V[ex].en}” and type <b>${RU.typed(ex)}</b>. It turns into <b>${it.word}</b> and sounds like <b>${it.sound}</b>.</p><p>${it.why[0]}</p>`)+(n?'<p class="gm-note">Choose a verb to see how it changes. (а) is what a woman adds.</p>':'');
+        $('gmTable').innerHTML=`<h3>Your verbs</h3><div class="gm-mine">${all.map(ru=>`<button data-ex="${ru}" aria-pressed="${ru===ex}"><b>${name(ru)}</b> <small>${V[ru].en}</small></button>`).join('')}</div>`+(n?`<h3>How ${name(ex)} changes</h3><div class="gm-scroll"><table><thead><tr><th></th>${o.t.map(t=>`<th>${TENSES[t][0]}</th>`).join('')}</tr></thead><tbody>${o.p.map(p=>`<tr><th>${PERSONS6[p][1]}</th>${o.t.map(t=>`<td class="gm-tr">${split(item(ex,t+'|'+p))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<p>You’ll see “to ${V[ex].en}” and type ${kb?`<b>${it.word}</b>. It`:`<b>${RU.typed(ex)}</b>. It turns into <b>${it.word}</b> and`} sounds like <b>${it.sound}</b>.</p><p>${it.why[0]}</p>`)+(n?'<p class="gm-note">Choose a verb to see how it changes. (а) is what a woman adds.</p>':'');
       };
       const flip=(a,k,all)=>all.filter(x=>x===k?!a.includes(k):a.includes(x));
       over.querySelector('.gm-card').onclick=e=>{
@@ -1814,7 +1890,8 @@ const RU=(()=>{
     function pause(){
       if(mode!=='play')return;setMode('pause');input.disabled=true;
       // The words stay hidden while paused, so pausing isn't extra thinking time.
-      over.innerHTML='<div class="gm-card"><h2>Paused</h2><div class="gm-row"><button class="red" id="gmMain">Resume</button><button class="plain" id="gmMenu">Home</button><button class="plain" id="gmSound2"></button></div>'+speedBox(G.n,'gmPauseSpeed')+'<div id="gmPractice"></div></div>';wireSpeed(G.n,'gmPauseSpeed');$('gmPace').style.visibility='hidden';over.hidden=false;
+      over.innerHTML='<div class="gm-card"><h2>Paused</h2><div class="gm-row"><button class="red" id="gmMain">Resume</button><button class="plain" id="gmMenu">Home</button><button class="plain" id="gmSound2"></button>'+(phoneSized()?'<button class="plain" id="gmKbSwap"></button>':'')+'</div>'+speedBox(G.n,'gmPauseSpeed')+'<div id="gmPractice"></div></div>';wireSpeed(G.n,'gmPauseSpeed');$('gmPace').style.visibility='hidden';over.hidden=false;
+      const swap=$('gmKbSwap'),kbLabel=()=>swap.textContent=kb?'Keyboard: Russian':'Keyboard: phone’s own';if(swap){kbLabel();swap.onclick=()=>{try{localStorage.setItem(KBPREF,kb?'phone':'game')}catch(e){}useKb();kbLabel()}}
       const label=()=>$('gmSound2').textContent=save.sound?'Sound on':'Sound off';label();$('gmSound2').onclick=()=>{save.sound=!save.sound;keep();hud();label()};
       const box=$('gmPractice'),draw=()=>box.innerHTML=practiceBox('gmQ',G.conj,true);draw();
       box.onclick=e=>{const b=e.target.closest('button');if(!b||b.getAttribute('data-show')===save.show)return;pickPractice(b);if(b.dataset.show)showAnswers();showTips();draw();$(b.id).focus({preventScroll:true})};
@@ -1833,7 +1910,7 @@ const RU=(()=>{
     function fit(){
       const st=$('gmStage'),vv=window.visualViewport,small=innerWidth<=620||innerHeight<500||(vv&&vv.height<500);
       // On a phone the keyboard covers half the page: the sky fills what is left, and `tight` drops the extras.
-      $('gm').classList.toggle('tight',!!(small&&vv&&(mode==='play'||mode==='miss')&&vv.height<520));
+      useKb();const now=(mode==='play'||mode==='miss')&&(kb||!!(small&&vv&&vv.height<520));if(now!==tight){tight=now;back=null;$('gm').classList.toggle('tight',tight)}
       const r=st.getBoundingClientRect();if(!r.width||!r.height)return;if(r.width!==W||r.height!==H||!back){W=r.width;H=r.height;paintBack();draw(performance.now())}
     }
     // The page is as tall as what the phone shows above its keyboard, and stays put when the phone tries to scroll it.
@@ -1844,21 +1921,61 @@ const RU=(()=>{
     new MutationObserver(()=>{if($('help').open)pause()}).observe($('help'),{attributes:true,attributeFilter:['open']});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
     function mark(ch){
-      if(mode!=='play'&&mode!=='miss')return;input.focus({preventScroll:true});
-      input.setRangeText(ch,input.selectionStart,input.selectionEnd,'end');
+      if(mode!=='play'&&mode!=='miss')return;if(kb)return typeKey(ch);input.focus({preventScroll:true});
+      input.setRangeText(ch,input.selectionStart,input.selectionEnd,'end');edited();
     }
     $('gmKeys').innerHTML=LETTERS.map(([ch,k])=>`<button data-ch="${ch}" class="${'йхцъ'.includes(ch)?'more':''}" aria-label="Type ${ch}"><b>${ch}</b><small>${k}</small></button>`).join('');
     $('gmKeys').addEventListener('pointerdown',e=>e.preventDefault());$('gmKeys').onclick=e=>{const b=e.target.closest('button');if(b)mark(b.dataset.ch)};
     // Turn what was just typed into Russian, on both sides of the cursor. Phones that compose a word first are converted when it is finished.
-    function convert(){const v=input.value,i=input.selectionStart??v.length,a=RU.cyr(v.slice(0,i)),t=a+RU.cyr(v.slice(i));if(t!==v){input.value=t;input.setSelectionRange(a.length,a.length)}}
+    function convert(){const v=input.value,i=input.selectionStart??v.length,a=RU.cyr(v.slice(0,i)),t=a+RU.cyr(v.slice(i));if(t!==v){input.value=t;input.setSelectionRange(a.length,a.length)}edited()}
     input.addEventListener('input',e=>{if(!e.isComposing)convert()});input.addEventListener('compositionend',convert);
     input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!e.repeat)fire()}});
     $('gm').addEventListener('keydown',e=>{if(e.key==='Escape'){if(mode==='play')pause();else if(mode==='pause')resume()}});
     $('gmFire').addEventListener('pointerdown',e=>e.preventDefault()); // keep the phone keyboard open
     $('gmFire').onclick=fire;$('gmPause').onclick=pause;$('gmSound').onclick=()=>{save.sound=!save.sound;keep();hud();input.focus({preventScroll:true})};
     cv.addEventListener('pointerdown',e=>{if(mode==='play'){e.preventDefault();input.focus({preventScroll:true})}});
+    // ---------- The website's own Russian keyboard, for phones ----------
+    // It stands in for the phone's keyboard while playing: the answer box is never focused, so the phone has no reason to open its own.
+    const KBPREF='ru-keyboard',phoneSized=()=>matchMedia('(pointer:coarse)').matches&&(innerWidth<=620||innerHeight<500);
+    const kbWanted=()=>stored(KBPREF)!=='phone',typing=()=>mode==='play'||mode==='miss';
+    function useKb(){
+      const on=phoneSized()&&kbWanted();if(on===kb)return;kb=on;$('gm').classList.toggle('kb',on);input.placeholder=on?'':'Type how it sounds, like znat’ for знать';
+      input.readOnly=on;input.tabIndex=on?-1:0;if(on){input.blur();input.focus=()=>{}}else delete input.focus;
+    }
+    // The answer box can't be focused, so its text and cursor are drawn over it. A tap moves the cursor, to fix a letter in the middle.
+    const line=document.createElement('div');line.className='gm-line';line.setAttribute('aria-hidden','true');input.after(line);let cur=0;
+    const raw=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+    const drawLine=()=>{const v=[...raw.get.call(input)];line.replaceChildren(...v.map(ch=>{const s=document.createElement('span');s.textContent=ch;return s}));if(v.length){const c=document.createElement('i');line.insertBefore(c,line.children[cur]||null)}};
+    const setText=(v,at)=>{raw.set.call(input,v);cur=at??[...v].length;drawLine()};
+    Object.defineProperty(input,'value',{configurable:true,get:()=>raw.get.call(input),set:v=>setText(v)});
+    line.addEventListener('pointerdown',e=>{e.preventDefault();if(!kb||!typing())return;cur=[...line.querySelectorAll('span')].filter(s=>{const r=s.getBoundingClientRect();return e.clientX>r.left+r.width/2}).length;drawLine()});
+    function typeKey(k){
+      if(!typing())return;if(k==='fire')return fire();const v=[...input.value];
+      if(k==='del'){if(cur)setText(v.filter((_,i)=>i!==cur-1).join(''),cur-1)}else if(v.length<40){const left=RU.cyr(v.slice(0,cur).join('')+k);setText(left+v.slice(cur).join(''),[...left].length)} // cyr: a keyboard connected to the phone may be an English one
+      edited();
+    }
+    {
+      const SOUND={й:'y',ц:'ts',у:'u',к:'k',е:'ye',н:'n',г:'g',ш:'sh',щ:'shch',з:'z',х:'kh',ф:'f',ы:'y',в:'v',а:'a',п:'p',р:'r',о:'o',л:'l',д:'d',ж:'zh',э:'e',я:'ya',ч:'ch',с:'s',м:'m',и:'i',т:'t',ь:'soft',б:'b',ю:'yu',ё:'yo',ъ:'hard'};
+      const key=(k,c='',t=`${k}<small>${SOUND[k]}</small>`,label=k)=>`<button type="button" tabindex="-1" class="${c}" data-k="${k}" aria-label="${label}"><span>${t}</span></button>`,row=(s,c)=>[...s].map(k=>key(k,c)).join('');
+      const box=document.createElement('div');box.className='gm-kb';box.id='gmKb';box.setAttribute('role','group');box.setAttribute('aria-label','Russian keyboard');
+      box.innerHTML=`<div>${row('йцукенгшщзх')}</div><div>${row('фывапролджэ')}</div><div>${row('ячсмитьбю')}${key('del','del','⌫','Delete')}</div><div>${row('ёъ','extra')}${key(' ','space','space','Space')}${key('fire','go','Fire','Fire')}</div>`;
+      document.querySelector('.gm-console .gm-entry').after(box);
+      let hold=0;const down=new Map(),stop=()=>{clearTimeout(hold);clearInterval(hold)};
+      box.addEventListener('pointerdown',e=>{
+        const b=e.target.closest('button');e.preventDefault();if(!b)return;b.classList.add('down');down.set(e.pointerId,b);typeKey(b.dataset.k);
+        if(b.dataset.k==='del'){stop();hold=setTimeout(()=>{hold=setInterval(()=>typeKey('del'),80)},400)}
+      });
+      const up=e=>{const b=down.get(e.pointerId);if(!b)return;down.delete(e.pointerId);if(b.dataset.k==='del')stop();setTimeout(()=>b.classList.remove('down'),60)};
+      for(const t of ['pointerup','pointercancel'])addEventListener(t,up);
+      box.addEventListener('contextmenu',e=>e.preventDefault());
+      box.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail===0)typeKey(b.dataset.k)}); // screen readers press keys with a plain click
+      addEventListener('keydown',e=>{ // a real keyboard connected to the phone still works
+        if(!kb||!typing()||!shown()||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('button,dialog'))return;
+        const k=e.key==='Enter'?'fire':e.key==='Backspace'?'del':/^\p{L}$|^ $/u.test(e.key)?e.key:'';if(k){e.preventDefault();e.stopImmediatePropagation();typeKey(k)} // before the page's own shortcuts, such as L for Language Tips
+      },true);
+    }
     menu();fit();document.fonts?.ready.then(()=>{back=null;fit()});
-    window.ruGame={state:()=>({mode,...(G&&{ships:G.ships,score:G.score,shields:G.shields,left:left(),streak:G.streak})}),levels:LEVELS,sets:SETS,items:ITEMS,verbs:V,plan,progress,save:()=>save}; // for testing
+    window.ruGame={state:()=>({mode,...(G&&{ships:G.ships,score:G.score,shields:G.shields,left:left(),streak:G.streak})}),levels:LEVELS,sets:SETS,items:ITEMS,verbs:V,plan,progress,save:()=>save,tip:(it,t)=>{const m=nearMiss(it,t);return m&&nearTip(m)}}; // for testing
   })();
 
   </script>
